@@ -426,6 +426,10 @@ srv := http.Server{
 Each line written to that writer will be printed the usual way, using formatters
 and hooks. The level for those entries is `info`.
 
+Lines longer than 64KB are not dropped or truncated: they are split into chunks
+of at most 64KB, each logged as its own entry, and lines written after them are
+still logged normally.
+
 This means that we can override the standard library logger easily:
 
 ```go
